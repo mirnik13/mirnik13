@@ -1,0 +1,1 @@
+![МИРОН](./assets/miron.png)
