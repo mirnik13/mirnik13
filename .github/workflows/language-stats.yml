@@ -1,0 +1,51 @@
+name: Update profile language stats
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/language-stats.yml'
+      - '.github/scripts/*.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-language-stats
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the profile repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install the chart renderer
+        run: |
+          python3 -m venv "$RUNNER_TEMP/profile-stats"
+          "$RUNNER_TEMP/profile-stats/bin/python" -m pip install Pillow==13.0.0
+
+      - name: Refresh language totals
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROFILE_OWNER: ${{ github.repository_owner }}
+        run: '"$RUNNER_TEMP/profile-stats/bin/python" .github/scripts/update_language_stats.py'
+
+      - name: Publish changes to the profile
+        run: |
+          git add -- README.md assets/language-stats.png
+          if git diff --cached --quiet; then
+            echo "Language stats are up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --check
+          git commit -m "Update profile language stats"
+          git push origin HEAD:main
