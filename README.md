@@ -1,4 +1,4 @@
-![МИРОН. Неоновый перелив.](./assets/miron-pulse.gif)
+![МиРоН. Каллиграфия на чёрно-белом цветочном фоне с летящими лепестками.](./assets/miron-petals.gif)
 
 <!-- LANGUAGE STATS:START -->
 
