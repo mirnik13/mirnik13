@@ -120,7 +120,7 @@ def render_stats(repo_count, totals):
         "",
         f"**{repo_count} {repos} с кодом** · **{language_count} {kinds}** · **{format_size(total_size)}**",
         "",
-        "![Цветная диаграмма с долями языков](./assets/language-stats.png)",
+        "![Диаграмма с долями языков](./assets/language-stats.png)",
         "",
         "<details>",
         "<summary>Все языки и объёмы</summary>",
