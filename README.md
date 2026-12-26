@@ -56,3 +56,10 @@
 Доли по объёму файлов, распознанных GitHub Linguist в публичных репозиториях без форков.
 
 <!-- LANGUAGE STATS:END -->
+
+## Активность на GitHub
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/contribution-snake-dark.svg">
+  <img src="./assets/contribution-snake.svg" alt="Анимированная змейка на графике активности mirnik13">
+</picture>
